@@ -25,7 +25,7 @@ Ubuntu 설치 명령은 24.04 LTS를 기준으로 정리했다. 하모니카는 
 배포받은 **프로젝트 폴더 전체**를 작업할 컴퓨터에 복사하거나 압축 해제한다. 아래 파일이 필요하다.
 
 ```text
-nucleus-antiquus/
+os_linux011/
 ├── Dockerfile
 ├── scripts/build.sh
 ├── scripts/run.sh
@@ -40,7 +40,7 @@ nucleus-antiquus/
 이후 Bash 명령은 프로젝트 최상위 폴더에서 실행한다. 아래 경로는 예시이므로 실제 압축을 푼 위치로 바꾼다.
 
 ```bash
-cd ~/lectures/nucleus-antiquus
+cd ~/lectures/os_linux011
 ls scripts/run.sh lab/hdc-0.11.img
 ```
 
@@ -81,8 +81,8 @@ QEMU 창은 WSLg를 통해 표시된다. Microsoft의 GUI 지원 조건은 Windo
 
 ```bash
 mkdir -p ~/lectures
-cp -r /mnt/c/Users/WINDOWS_USER/Downloads/nucleus-antiquus ~/lectures/
-cd ~/lectures/nucleus-antiquus
+cp -r /mnt/c/Users/WINDOWS_USER/Downloads/os_linux011 ~/lectures/
+cd ~/lectures/os_linux011
 sudo apt update
 sudo apt install -y qemu-system-x86 qemu-system-gui
 bash scripts/run.sh
@@ -114,7 +114,7 @@ Ubuntu **데스크톱 세션의 터미널**에서 실행한다.
 ```bash
 sudo apt update
 sudo apt install -y qemu-system-x86 qemu-system-gui
-cd ~/lectures/nucleus-antiquus
+cd ~/lectures/os_linux011
 bash scripts/run.sh
 ```
 
@@ -129,7 +129,7 @@ sudo apt update
 sudo apt install -y docker.io
 sudo systemctl enable --now docker
 sudo docker version
-cd ~/lectures/nucleus-antiquus
+cd ~/lectures/os_linux011
 sudo bash scripts/build.sh
 bash scripts/run.sh
 ```
@@ -164,7 +164,7 @@ apt-cache policy qemu-system-x86 qemu-system-gui docker.io
 
 ```bash
 sudo apt install -y qemu-system-x86 qemu-system-gui
-cd ~/lectures/nucleus-antiquus
+cd ~/lectures/os_linux011
 bash scripts/run.sh
 ```
 
@@ -176,7 +176,7 @@ Docker가 설치되지 않은 환경에서 배포판 저장소의 패키지를 �
 sudo apt install -y docker.io
 sudo systemctl enable --now docker
 sudo docker version
-cd ~/lectures/nucleus-antiquus
+cd ~/lectures/os_linux011
 sudo bash scripts/build.sh
 bash scripts/run.sh
 ```
@@ -194,7 +194,7 @@ bash scripts/run.sh
 ```bash
 brew install qemu
 qemu-system-i386 --version
-cd ~/lectures/nucleus-antiquus
+cd ~/lectures/os_linux011
 bash scripts/run.sh
 ```
 
@@ -206,7 +206,7 @@ Homebrew 설치 명령은 [QEMU 공식 다운로드 문서](https://www.qemu.org
 
 ```bash
 docker version
-cd ~/lectures/nucleus-antiquus
+cd ~/lectures/os_linux011
 bash scripts/build.sh
 bash scripts/run.sh
 ```
@@ -294,7 +294,7 @@ continue
 부팅 중 코드가 메모리에 적재되므로 최초 `main` 진입에는 하드웨어 중단점을 사용한다. 소스는 실행 이미지와 일치하는 `lab/`을 기준으로 읽는다. 소스 경로가 `/work`로 표시되어 찾지 못하면 GDB에서 실제 호스트 경로로 연결한다.
 
 ```gdb
-set substitute-path /work /home/YOUR_USER/lectures/nucleus-antiquus/lab
+set substitute-path /work /home/YOUR_USER/lectures/os_linux011/lab
 ```
 
 `YOUR_USER`와 경로는 실제 위치로 바꾼다. macOS에서는 x86 타깃을 지원하는 GDB를 별도로 준비해야 하며 이 문서에 설치 검증 절차는 포함하지 않는다. Docker 안의 GDB는 컨테이너의 loopback이 호스트와 다르므로 위 주소로 바로 연결할 수 없다. [QEMU GDB 공식 문서](https://www.qemu.org/docs/master/system/gdb.html).
